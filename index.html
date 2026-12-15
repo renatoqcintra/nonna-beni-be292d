@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonna Beni</title>
+<meta name="description" content="Cardápio e rodízio de pizzas salgadas e doces, além de bebidas, em espaço rústico, aconchegante e familiar.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6ede0%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2256%25%22%20text-anchor%3D%22middle%22%20font-family%3D%22serif%22%20font-size%3D%2234%22%20fill%3D%22%23241a15%22%3ENB%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{ --bg:#f6ede0; --fg:#241a15; --muted:#6e584a; --line:#dccbb2; --wine:#5a1d1d; --gold:#b08a3e; --display:'Fraunces', Georgia, serif; --body:'Karla', system-ui, sans-serif; }
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+header{padding:32px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+header .brand{font-family:var(--display);font-size:1.6rem;color:var(--wine)}
+nav a{color:var(--fg);text-decoration:none;margin-left:18px;font-weight:500;font-size:.95rem}
+.hero{padding:0 0 64px}
+.hero-photo,.hero-fallback{margin-top:32px;border-radius:6px;height:60vh;min-height:380px;background:#dccbb2;overflow:hidden;position:relative}
+.hero-fallback{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:8rem;color:var(--wine)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.eyebrow{display:inline-block;font-family:var(--display);font-style:italic;color:var(--gold);font-size:1rem;margin-bottom:8px}
+h1{font-family:var(--display);font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:1;margin:24px 0 22px;color:var(--wine);max-width:18ch}
+.name-long{font-size:clamp(2.2rem,4.5vw,3.4rem)}
+.intro{font-size:1.2rem;color:var(--muted);max-width:48ch;margin:0 0 28px;font-family:var(--display);font-style:italic}
+.btn{display:inline-block;padding:14px 26px;background:var(--wine);color:#fff;border-radius:4px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;letter-spacing:.03em}
+.proof{margin-top:18px;color:var(--gold);font-family:var(--display);font-style:italic}
+.proof strong{color:var(--wine);font-weight:700}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--display);font-size:2.4rem;margin:0 0 28px;color:var(--wine);font-style:italic}
+.services{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.services li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.services li strong{display:block;font-family:var(--display);font-size:1.3rem;margin-bottom:6px;color:var(--wine)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.steps li{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.steps li .num{display:inline-block;background:var(--gold);color:#fff;width:36px;height:36px;border-radius:50%;text-align:center;line-height:36px;font-family:var(--display);margin-bottom:10px;font-size:1.2rem}
+.reviews{columns:3;column-gap:18px}
+.review{padding:28px;background:#fff;border:1px solid var(--line);border-radius:6px;break-inside:avoid;margin:0 0 18px}
+@media (max-width:1000px){.reviews{columns:2}}
+@media (max-width:640px){.reviews{columns:1}}
+.review-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--display)}
+.review-head strong{display:block}
+.review-head .when,.review-head .rating{display:block;color:var(--muted);font-size:.85rem}
+.review blockquote{margin:0;white-space:pre-line;font-family:var(--display);font-style:italic}
+.hours{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.hours tr{border-bottom:1px solid var(--line)}
+.hours th,.hours td{text-align:left;padding:14px 16px;font-weight:400}
+.hours tr.is-today th{color:var(--wine);font-weight:700}
+.hours tr.is-closed{color:var(--muted)}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.faq-item{padding:18px 0;border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-family:var(--display);font-size:1.15rem;color:var(--wine)}
+.faq-item p{margin:12px 0 0;color:var(--muted)}
+.cta{padding:96px 0;text-align:center;background:var(--wine);color:#fff;border-top:none}
+.cta h2{font-family:var(--display);color:#fff;font-style:italic}
+.cta .btn{background:var(--gold);color:#fff}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+
+<style id="gm-extra-style">
+:root {
+  --g-bg: #f6ede0;
+  --g-ink: #241a15;
+  --g-muted: color-mix(in srgb, #241a15 50%, #f6ede0);
+  --g-line: color-mix(in srgb, #241a15 12%, #f6ede0);
+  --g-card: color-mix(in srgb, #f6ede0 70%, #241a15 4%);
+  --sans: 'Fraunces', 'Karla', system-ui, sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+.gmx { font-family: var(--sans); width: min(1180px, calc(100% - 80px)); margin: 64px auto; }
+img { max-width: 100%; }
+.hero > * { min-width: 0; }
+@media (max-width: 860px) { .gmx { width: calc(100% - 48px); } }
+@media (max-width: 600px) { .gmx { width: calc(100% - 32px); } }
+.gmx h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 8px; color: var(--g-ink); }
+.gmx .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--g-muted); margin-bottom: 6px; }
+.gmx .lead { color: var(--g-muted); margin: 0 0 24px; max-width: 64ch; }
+.gmx-gallery .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+@media (max-width: 600px) { .gmx-gallery .grid { grid-template-columns: 1fr; } }
+.gmx-shot { margin: 0; background: var(--g-card); border: 1px solid var(--g-line); border-radius: 14px; overflow: hidden; }
+.gmx-shot:first-child { grid-column: span 2; }
+@media (max-width: 600px) { .gmx-shot:first-child { grid-column: auto; } }
+.gmx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.gmx-shot:hover img { transform: scale(1.035); }
+.gmx-shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--g-muted); }
+.gmx-data .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .gmx-data .cards { grid-template-columns: 1fr; } }
+.gmx-card { padding: 16px; border: 1px solid var(--g-line); border-radius: 14px; background: var(--g-card); min-width: 0; overflow-wrap: anywhere; }
+.gmx-card-wide { grid-column: span 2; }
+@media (max-width: 760px) { .gmx-card-wide { grid-column: auto; } }
+.gmx-card h3 { font-family: var(--serif); margin: 0 0 10px; font-size: 1.1rem; }
+.gmx-card p, .gmx-card li { font-size: 14px; color: var(--g-ink); }
+.gmx-card ul { padding-left: 18px; margin: 6px 0; }
+.gmx-rating { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); }
+.gmx-rating .num { font-size: 2.4rem; font-weight: 700; }
+.gmx-rating .stars { color: var(--g-muted); }
+.gmx-bars { display: grid; grid-template-columns: 60px 1fr 40px; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.gmx-bars .bar { height: 8px; background: var(--g-line); border-radius: 4px; overflow: hidden; }
+.gmx-bars .bar > i { display: block; height: 100%; background: var(--g-ink); }
+.gmx-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.gmx-chips li { padding: 4px 10px; border: 1px solid var(--g-line); border-radius: 999px; font-size: 12px; }
+.gmx-attrib { margin-top: 18px; font-size: 12px; color: var(--g-muted); }
+.gmx-more { margin-top: 18px; border: 1px solid var(--g-line); border-radius: 14px; padding: 14px 18px; background: var(--g-card); }
+.gmx-more summary { cursor: pointer; color: var(--g-ink); font-size: 14px; }
+.gmx-more .grid { margin-top: 14px; }
+details.gmx-technical { font-size: 12px; color: var(--g-muted); }
+details.gmx-technical summary { cursor: pointer; padding: 8px 0; }
+.gmx-btns a { display: inline-block; margin-right: 8px; margin-top: 6px; padding: 6px 10px; border: 1px solid var(--g-line); border-radius: 999px; text-decoration: none; color: var(--g-ink); font-size: 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; }
+  header nav { width: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  header nav a { margin-left: 0; }
+}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand">Nonna Beni</div><nav><a href="#sobre">Sobre</a><a href="#casa">A casa</a><a href="#avaliacoes">Avaliacoes</a><a href="#faq">FAQ</a></nav></header>
+
+<section class="hero">
+  <span class="eyebrow">Restaurante · Boa Vista, São José do Rio Preto</span>
+  <h1 class="">Nonna Beni: a cozinha que vira conversa</h1>
+  <p class="intro">Em Boa Vista, São José do Rio Preto, comemos o que e feito no dia, com calma.</p>
+  <a href="#contato" class="btn">Reservar mesa</a>
+  <p class="proof"><strong>4,3</strong> com 1617 avaliacoes no Google</p>
+  <div><img class="hero-photo" src="assets/foto-1.jpg" alt="Nonna Beni" loading="eager" decoding="async"></div>
+</section>
+
+<section id="sobre"><h2>A casa</h2><p class="intro">Em Boa Vista, São José do Rio Preto, comemos o que e feito no dia, com calma.</p></section>
+
+<section id="casa"><h2>A casa</h2><ul class="services"><li><strong>Almoco</strong><span>Prato do dia e executivo, com opcoes.</span></li><li><strong>Jantar</strong><span>Carta atualizada pela cozinha.</span></li><li><strong>Eventos</strong><span>Reserva para grupos pequenos e medios.</span></li><li><strong>Menu degustacao</strong><span>Sequencia da casa, sob agendamento.</span></li></ul></section>
+
+<section id="passos"><h2>Como funciona</h2><ol class="steps"><li><span class="num">1</span><div class="step-body"><strong>Reserva</strong><div>Por WhatsApp ou telefone.</div></div></li><li><span class="num">2</span><div class="step-body"><strong>Chegada</strong><div>Mesa pronta, sem espera.</div></div></li><li><span class="num">3</span><div class="step-body"><strong>Volta</strong><div>A cozinha lembra o que voce gosta.</div></div></li></ol></section>
+
+<section id="avaliacoes"><h2>O que dizem os clientes</h2><div class="reviews"><figure class="review">
+      <div class="review-head"><span class="avatar">M</span><div><strong>maholmesoliv</strong><span class="when">4 meses atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Infelizmente, foi uma das piores experiências de rodízio que já tive.<br><br>O estabelecimento anuncia mais de 30 sabores de pizza, mas isso simplesmente não condiz com a realidade.<br><br>Ficamos no local das 18h35 até aproximadamente 20h40 e, durante todo esse tempo, passaram praticamente os mesmos poucos sabores de pizzas salgadas, cerca de cinco tipos, e apenas duas rodadas de pizzas doces.<br><br>Duas rodadas de pizza doce em mais de duas horas de rodízio é completamente inaceitável.<br><br>O problema claramente não é a qualidade das pizzas, porque as poucas que conseguimos experimentar eram boas. O problema é a falta de organização e de funcionários suficientes para atender a demanda. Era apenas uma pessoa servindo inúmeras mesas, o que fazia com que muita gente simplesmente deixasse de comer por falta de atendimento.<br><br>Mesmo pedidos básicos demoravam um absurdo. Solicitamos apenas dois copos com gelo para as bebidas e esperamos cerca de dez minutos para recebê-los. Em vários momentos, era preciso insistir para conseguir qualquer atendimento.<br>Mesmo diante dessa experiência, deixamos os 10% de serviço porque ficou evidente que os funcionários estavam fazendo o possível e se desdobrando para atender todos.<br><br>A responsabilidade, ao que tudo indica é da administração, que não disponibiliza uma equipe compatível com a quantidade de clientes.<br><br>É frustrante pagar por um rodízio esperando variedade e simplesmente passar quase todo o tempo sentado esperando pizza. Se a casa não consegue atender a quantidade de clientes que recebe, deveria limitar o número de mesas ou contratar mais funcionários, em vez de vender uma experiência que não consegue entregar.<br><br>Na minha opinião, o rodízio não vale o valor cobrado. Se eu voltasse, seria apenas para pedir à la carte. Do jeito que está, o rodízio é propaganda de variedade, mas, na prática, o cliente passa mais tempo esperando do que comendo.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">EB</span><div><strong>Erica Barbosa</strong><span class="when">2 meses atrás</span><span class="rating" aria-label="5 estrelas">★★★★★</span></div></div>
+      <blockquote>Uma delícia! 😍 Muitas opções de sabores, uma melhor que a outra. Eu amei de verdade! Podem ir sem medo, vale muito a pena! ❤️ …</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">LR</span><div><strong>Letícia Reis</strong><span class="when">4 semanas atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Chegamos por volta das 20 h e optamos pelo rodízio da casa. Enquanto estivemos lá, foram oferecidos cerca de 7 ou 8 sabores de pizza salgadas. As doces foi uma novela a parte. Tivemos que pedir diversas vezes para enfim servirem. Tinha uma pessoa só servindo as Pizzas, o que não foi suficiente para a quantidade de pessoas. No final é que outra pessoa começou a servir também e começaram a passar outros sabores de pizza que até então não tinham vindo.<br>Sobre a “área Kids”… é uma sala, suja, com poucos brinquedos e quase não dá pra ver dentro as crianças. Inclusive, uma das crianças matou uma barata lá dentro. A nossa mesa tinha cadeiras de madeira quebradas, os pratos estavam lascados e o banheiro e lavabo estavam sem sabonete para higiene. Foi uma experiência decepcionante. A única coisa que valeu a pena foi que as bebidas estavam inclusas.</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">LH</span><div><strong>Luan Henrique</strong><span class="when">um mês atrás</span><span class="rating" aria-label="1 estrelas">★☆☆☆☆</span></div></div>
+      <blockquote>Foi uma péssima experiência, frequentei algumas vezes onde o atendimento foi excelente, em uma visita anterior estava demorado demais não passava pizza e quando passava não tinha variedade, achei que havia sido um problema pontual porém ontem retornei com uns amigos e nos arrependemos muito pois o atendimento foi péssima, uma pessoa só para servir a todos e estava tendo um aniversário a pizza chegava primeiro para a mesa com várias pessoas e já acabava onde ficamos esperando muito para comer pouco, hoje posso afirmar que não vale o valor pago pelo rodízio</blockquote>
+    </figure><figure class="review">
+      <div class="review-head"><span class="avatar">LC</span><div><strong>Larissa Cavaleiro</strong><span class="when">4 meses atrás</span><span class="rating" aria-label="2 estrelas">★★☆☆☆</span></div></div>
+      <blockquote>Eu e meu namorado estivemos no estabelecimento na noite de terça, e nos arrependemos da decisão no instante que chegamos. Assim que sentamos a mesa, foi passado que o rodizio era R$49,90, mas quando comentamos que iriamos utilizar um bloquinho de desconto esse valor foi aumentado para R$69,90. Além disso, o refil que eles oferecem é um refrigerante na mesma que esquenta. Por fim, os 10% foi cobrado em relação valor total sem desconto, e quando fomos entender melhor o calculo, o garçom foi passivo agressivo conosco. Enfim, as pizza estavam até ok mas o atendimento principalmente deixa muito a desejar e o custo beneficio quase não existe, pois mesmo com o desconto poderíamos comer melhor em outro lugar. Não pretendo voltar novamente.</blockquote>
+    </figure></div></section>
+
+<section id="horarios"><h2>Horarios</h2><table class="hours">
+    <tbody><tr class=" "><th>Segunda</th><td>18:00–23:00</td></tr><tr class="is-today is-closed"><th>Terca <em>hoje</em></th><td>Fechado</td></tr><tr class=" "><th>Quarta</th><td>18:00–23:00</td></tr><tr class=" "><th>Quinta</th><td>18:00–23:00</td></tr><tr class=" "><th>Sexta</th><td>18:00–23:00</td></tr><tr class=" is-closed"><th>Sabado</th><td>Fechado</td></tr><tr class=" "><th>Domingo</th><td>18:00–23:00</td></tr></tbody>
+  </table></section>
+
+<section id="comodidades"><h2>Comodidades</h2><ul class="chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul></section>
+
+<section id="faq"><h2>Perguntas frequentes</h2><details class="faq-item"><summary>Abre no domingo?</summary><p>Consulte os horarios atualizados na pagina.</p></details><details class="faq-item"><summary>Aceita cartao?</summary><p>Sim, e Pix.</p></details><details class="faq-item"><summary>Tem opcao vegetariana?</summary><p>Consulte o menu da semana.</p></details></section>
+
+<main></main>
+
+    <section class="gmx gmx-gallery" id="fotos">
+      <div class="kicker">Google Maps · 4 fotos</div>
+      <h2>Fotos publicas do Nonna Beni no Google Maps</h2>
+      <p class="lead">Capa, fotos do perfil e fotos anexadas as avaliacoes, como estao no Google.</p>
+      <details class="gmx-more"><summary>Ver as 4 fotos publicas</summary><div class="grid">
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WggaOtavwZUNj885YW2VnkvudXtRjel2HYsapEwvnIgrBpzZaF73oqr_zSk0o_hEPBxcFMLDUZKTCFMS5HZPcp-s84-9rLXNRmALm3KYutS9_dTz2O64qsBWcrYgh0idozglCWAvQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-1.jpg" alt="Nonna Beni — Foto publica (destaque)" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto principal do Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8Wjls6C6sII8mXtek8iP1EQIu4sdnDvABszakmLPTCwSFWcAuVhCbaHWxE5N4r16h9zmlVA6cn1paiqGajgZ-CCEdhs6VRu-VW4ERhfLtyMeMrW5fE74xRUgFn_3-RDYTsg5ryydeRgzXGjO=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-2.jpg" alt="Nonna Beni — Foto de Erica Barbosa no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Erica Barbosa no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/grass-cs/AL4_8WjphMtsIRJG6e_ei6x-uvP9X_BR83Nb71UTxdi8XYx4CNcVTeqVl_eFSpalFHzNz9B9GgSxPfyb62JXPMjtIafcJFCBpKUSRFq9cH9AanIZcnZLDk-qH_KeNQCfRdps2Oxm2k0zgsa_G3Mk=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-3.jpg" alt="Nonna Beni — Foto de maholmesoliv no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de maholmesoliv no Google Maps</figcaption>
+          </figure>
+          <figure class="gmx-shot">
+            <a href="https://lh3.googleusercontent.com/a/ACg8ocJRwy8DIlaFs9vvEcBAOmltdWCXicCvRxT9oHEd54JKuE0asQ=w1600-h1200-k-no" target="_blank" rel="noopener">
+              <img src="assets/foto-4.png" alt="Nonna Beni — Foto de Letícia Reis no Google Maps" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Foto de Letícia Reis no Google Maps</figcaption>
+          </figure></div></details>
+      <p class="gmx-attrib">Atribuicao: fotos publicas do Google Maps. Clique para abrir em tamanho maior.</p>
+    </section>
+    <section class="gmx gmx-data" id="ficha-google">
+      <div class="kicker">Ficha publica do Google Maps</div>
+      <h2>Informacoes verificadas no Google</h2>
+      <p class="lead">O que o Google mostra quando alguem pesquisa por este negocio. A ficha e parte do site.</p>
+      <div class="cards">
+      <div class="gmx-card gmx-card-wide">
+        <h3>Localizacao</h3>
+        <p>R. Boa Vista, 1220, Boa Vista, São José do Rio Preto - São Paulo, 15025-010</p>
+        <p><strong>Plus Code:</strong> 5JQ6+9W Boa Vista, São José do Rio Preto - SP</p>
+        <p><strong>Coordenadas:</strong> -20.811529, -49.387681</p>
+        <div class="gmx-btns">
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-20.811529,-49.387681" target="_blank" rel="noopener">Tracar rota</a>
+          <a href="https://www.google.com/maps/place/Nonna+Beni/@-20.81259,-49.38042,13z/data=!4m6!3m5!1s0x94bdad67d04d036b:0x7798145a9119d6e9!8m2!3d-20.811529!4d-49.387681!16s%2Fg%2F11bw21jpdz?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Abrir no Google Maps</a>
+          
+        </div>
+      </div>
+      <div class="gmx-card">
+        <h3>Contato</h3>
+        <p><strong>Telefone:</strong> <a href="tel:17991144080">(17) 99114-4080</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/5517991144080" target="_blank" rel="noopener">(17) 99114-4080</a></p>
+        
+        <p><strong>Site:</strong> <a href="http://facebook.com/nonnabeni" target="_blank" rel="noopener">http://facebook.com/nonnabeni</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Categorias no Google</h3>
+        <ul><li>Pizzaria</li></ul>
+      </div>
+      <div class="gmx-card gmx-card-wide">
+        <h3>Horarios da semana</h3>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Segunda</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Terca (hoje)</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quarta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Quinta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sexta</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Sabado</th><td style="padding:6px 8px;color:var(--g-muted)">Fechado</td></tr><tr style="border-top:1px solid var(--g-line)"><th style="text-align:left;padding:6px 8px;font-weight:600">Domingo</th><td style="padding:6px 8px;color:var(--g-ink)">18:00–23:00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="gmx-card">
+        <h3>Reputacao no Google</h3>
+        <div class="gmx-rating"><span class="num">4,3</span><span class="stars">★★★★☆</span></div>
+        <p>1617 avaliacoes</p>
+        
+          <div class="gmx-bars"><span>5★</span><span class="bar"><i style="width:68%"></i></span><span style="text-align:right;color:var(--g-muted)">68%</span></div>
+        
+          <div class="gmx-bars"><span>4★</span><span class="bar"><i style="width:15%"></i></span><span style="text-align:right;color:var(--g-muted)">15%</span></div>
+        
+          <div class="gmx-bars"><span>3★</span><span class="bar"><i style="width:7%"></i></span><span style="text-align:right;color:var(--g-muted)">7%</span></div>
+        
+          <div class="gmx-bars"><span>2★</span><span class="bar"><i style="width:3%"></i></span><span style="text-align:right;color:var(--g-muted)">3%</span></div>
+        
+          <div class="gmx-bars"><span>1★</span><span class="bar"><i style="width:8%"></i></span><span style="text-align:right;color:var(--g-muted)">8%</span></div>
+        
+        <p><a href="https://www.google.com/maps/place/Nonna+Beni/@-20.81259,-49.38042,13z/data=!4m6!3m5!1s0x94bdad67d04d036b:0x7798145a9119d6e9!8m2!3d-20.811529!4d-49.387681!16s%2Fg%2F11bw21jpdz?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Ler todas as avaliacoes</a></p>
+      </div>
+      <div class="gmx-card">
+        <h3>Comodidades e servicos</h3>
+        <ul class="gmx-chips"><li>Assento com acessibilidade para pessoas em cadeira de rodas</li><li>Banheiro com acessibilidade para pessoas em cadeira de rodas</li><li>Entrada com acessibilidade para pessoas em cadeira de rodas</li><li>Estacionamento com acessibilidade para pessoas em cadeira de rodas</li></ul>
+      </div>
+      <div class="gmx-card">
+        <h3>Sobre o negocio</h3>
+        <p>Cardápio e rodízio de pizzas salgadas e doces, além de bebidas, em espaço rústico, aconchegante e familiar.</p>
+      </div>
+    <div class="gmx-card gmx-card-wide">
+      <details class="gmx-technical">
+        <summary>Dados tecnicos do perfil</summary>
+        <p><strong>Place ID:</strong> ChIJawNN0GetvZQR6dYZkVoUmHc<br><strong>CID:</strong> 8617660266187445993<br><strong>Data ID:</strong> 0x94bdad67d04d036b:0x7798145a9119d6e9<br><strong>Fuso:</strong> America/Sao_Paulo<br><strong>Status:</strong> Pizzas variadas em ambiente acolhedor<br><strong>Proprietario:</strong> Nonna Beni (proprietário)</p>
+      </details>
+    </div></div>
+      <p class="gmx-attrib">Fonte: perfil publico no Google Maps, consultado em 15/12/2026.</p>
+    </section><section class="cta" id="contato"><h2>Reservar mesa</h2><a href="https://wa.me/5517991144080" class="btn">Reservar mesa</a></section>
+<footer><div>© 2026 Nonna Beni — Boa Vista, São José do Rio Preto</div><div><a href="https://www.google.com/maps/place/Nonna+Beni/@-20.81259,-49.38042,13z/data=!4m6!3m5!1s0x94bdad67d04d036b:0x7798145a9119d6e9!8m2!3d-20.811529!4d-49.387681!16s%2Fg%2F11bw21jpdz?hl=pt&amp;entry=ttu&amp;g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D" style="color:inherit">Ver no Google Maps</a></div></footer>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Nonna Beni","description":"Cardápio e rodízio de pizzas salgadas e doces, além de bebidas, em espaço rústico, aconchegante e familiar.","telephone":"(17) 99114-4080","address":{"@type":"PostalAddress","streetAddress":"R. Boa Vista, 1220","addressLocality":"São José do Rio Preto","addressRegion":"São Paulo","postalCode":"15025-010","addressCountry":"BR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":4.3,"reviewCount":1617},"image":["assets/foto-1.jpg","assets/foto-2.jpg","assets/foto-3.jpg","assets/foto-4.png"],"geo":{"@type":"GeoCoordinates","latitude":-20.811529,"longitude":-49.387681},"sameAs":["https://www.google.com/maps/place/Nonna+Beni/@-20.81259,-49.38042,13z/data=!4m6!3m5!1s0x94bdad67d04d036b:0x7798145a9119d6e9!8m2!3d-20.811529!4d-49.387681!16s%2Fg%2F11bw21jpdz?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D","http://facebook.com/nonnabeni"],"hasMap":"https://www.google.com/maps/place/Nonna+Beni/@-20.81259,-49.38042,13z/data=!4m6!3m5!1s0x94bdad67d04d036b:0x7798145a9119d6e9!8m2!3d-20.811529!4d-49.387681!16s%2Fg%2F11bw21jpdz?hl=pt&entry=ttu&g_ep=EgoyMDI2MTIxMy4wIKXMDSoASAFQAw%3D%3D","identifier":"ChIJawNN0GetvZQR6dYZkVoUmHc / 8617660266187445993 / 0x94bdad67d04d036b:0x7798145a9119d6e9","knowsAbout":["Pizzaria"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Assento com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Banheiro com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Entrada com acessibilidade para pessoas em cadeira de rodas","value":true},{"@type":"LocationFeatureSpecification","name":"Acessibilidade: Estacionamento com acessibilidade para pessoas em cadeira de rodas","value":true}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Monday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"18:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"23:00"}],"review":[{"@type":"Review","author":{"@type":"Person","name":"maholmesoliv"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Infelizmente, foi uma das piores experiências de rodízio que já tive.\n\nO estabelecimento anuncia mais de 30 sabores de pizza, mas isso simplesmente não condiz com a realidade.\n\nFicamos no local das 18h35 até aproximadamente 20h40 e, durante todo esse tempo, passaram praticamente os mesmos poucos sabores de pizzas salgadas, cerca de cinco tipos, e apenas duas rodadas de pizzas doces.\n\nDuas rodadas de pizza doce em mais de duas horas de rodízio é completamente inaceitável.\n\nO problema claramente não é a qualidade das pizzas, porque as poucas que conseguimos experimentar eram boas. O problema é a falta de organização e de funcionários suficientes para atender a demanda. Era apenas uma pessoa servindo inúmeras mesas, o que fazia com que muita gente simplesmente deixasse de comer por falta de atendimento.\n\nMesmo pedidos básicos demoravam um absurdo. Solicitamos apenas dois copos com gelo para as bebidas e esperamos cerca de dez minutos para recebê-los. Em vários momentos, era preciso insistir para conseguir qualquer atendimento.\nMesmo diante dessa experiência, deixamos os 10% de serviço porque ficou evidente que os funcionários estavam fazendo o possível e se desdobrando para atender todos.\n\nA responsabilidade, ao que tudo indica é da administração, que não disponibiliza uma equipe compatível com a quantidade de clientes.\n\nÉ frustrante pagar por um rodízio esperando variedade e simplesmente passar quase todo o tempo sentado esperando pizza. Se a casa não consegue atender a quantidade de clientes que recebe, deveria limitar o número de mesas ou contratar mais funcionários, em vez de vender uma experiência que não consegue entregar.\n\nNa minha opinião, o rodízio não vale o valor cobrado. Se eu voltasse, seria apenas para pedir à la carte. Do jeito que está, o rodízio é propaganda de variedade, mas, na prática, o cliente passa mais tempo esperando do que comendo.","datePublished":"2026-07-20T15:28:53.973687Z"},{"@type":"Review","author":{"@type":"Person","name":"Erica Barbosa"},"reviewRating":{"@type":"Rating","ratingValue":5},"reviewBody":"Uma delícia! 😍 Muitas opções de sabores, uma melhor que a outra. Eu amei de verdade! Podem ir sem medo, vale muito a pena! ❤️ …","datePublished":"2026-09-24T00:15:41.670663Z"},{"@type":"Review","author":{"@type":"Person","name":"Letícia Reis"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Chegamos por volta das 20 h e optamos pelo rodízio da casa. Enquanto estivemos lá, foram oferecidos cerca de 7 ou 8 sabores de pizza salgadas. As doces foi uma novela a parte. Tivemos que pedir diversas vezes para enfim servirem. Tinha uma pessoa só servindo as Pizzas, o que não foi suficiente para a quantidade de pessoas. No final é que outra pessoa começou a servir também e começaram a passar outros sabores de pizza que até então não tinham vindo.\nSobre a “área Kids”… é uma sala, suja, com poucos brinquedos e quase não dá pra ver dentro as crianças. Inclusive, uma das crianças matou uma barata lá dentro. A nossa mesa tinha cadeiras de madeira quebradas, os pratos estavam lascados e o banheiro e lavabo estavam sem sabonete para higiene. Foi uma experiência decepcionante. A única coisa que valeu a pena foi que as bebidas estavam inclusas.","datePublished":"2026-11-15T21:11:38.219663Z"},{"@type":"Review","author":{"@type":"Person","name":"Luan Henrique"},"reviewRating":{"@type":"Rating","ratingValue":1},"reviewBody":"Foi uma péssima experiência, frequentei algumas vezes onde o atendimento foi excelente, em uma visita anterior estava demorado demais não passava pizza e quando passava não tinha variedade, achei que havia sido um problema pontual porém ontem retornei com uns amigos e nos arrependemos muito pois o atendimento foi péssima, uma pessoa só para servir a todos e estava tendo um aniversário a pizza chegava primeiro para a mesa com várias pessoas e já acabava onde ficamos esperando muito para comer pouco, hoje posso afirmar que não vale o valor pago pelo rodízio","datePublished":"2026-11-09T11:33:54.83369Z"},{"@type":"Review","author":{"@type":"Person","name":"Larissa Cavaleiro"},"reviewRating":{"@type":"Rating","ratingValue":2},"reviewBody":"Eu e meu namorado estivemos no estabelecimento na noite de terça, e nos arrependemos da decisão no instante que chegamos. Assim que sentamos a mesa, foi passado que o rodizio era R$49,90, mas quando comentamos que iriamos utilizar um bloquinho de desconto esse valor foi aumentado para R$69,90. Além disso, o refil que eles oferecem é um refrigerante na mesma que esquenta. Por fim, os 10% foi cobrado em relação valor total sem desconto, e quando fomos entender melhor o calculo, o garçom foi passivo agressivo conosco. Enfim, as pizza estavam até ok mas o atendimento principalmente deixa muito a desejar e o custo beneficio quase não existe, pois mesmo com o desconto poderíamos comer melhor em outro lugar. Não pretendo voltar novamente.","datePublished":"2026-08-13T19:35:38.249186Z"}]}</script>
+</body>
+</html>
